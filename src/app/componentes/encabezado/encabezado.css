@@ -5,7 +5,7 @@
     align-items: center;
     background-color: #1e293b;
     padding: 20px 40px;
-    font-family: Arial, sans-serif;
+    gap: 16px;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
@@ -21,7 +21,9 @@
 nav {
     display: flex;
     align-items: center;
-    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
 }
 
 /* Enlaces del menú */
@@ -31,7 +33,6 @@ nav a {
     font-size: 16px;
     padding: 10px 15px;
     border-radius: 6px;
-    transition: all 0.3s ease;
 }
 
 /* Efecto al pasar el mouse */
@@ -64,7 +65,7 @@ nav a.activo {
 }
 
 /* Adaptación para dispositivos móviles */
-@media (max-width: 600px) {
+@media (max-width: 760px) {
     .encabezado {
         flex-direction: column;
         gap: 15px;
@@ -82,3 +83,12 @@ nav a.activo {
         padding: 8px 10px;
     }
 }
+nav > span { color: #e2e8f0; }
+nav button {
+    border-color: #64748b;
+    background: #334155;
+    color: #fff;
+}
+
+nav button:hover:not(:disabled) { background: #0f766e; }
+:where(a, button):focus-visible { outline-color: #2dd4bf; }
